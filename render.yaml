@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: pathfinding-visualizer
+    runtime: node
+    plan: free
+    buildCommand: echo "No build step required"
+    startCommand: node server.js
+    autoDeploy: true
+    healthCheckPath: /health

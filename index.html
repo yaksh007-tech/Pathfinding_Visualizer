@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pathfinding Visualizer — Dijkstra, A*, BFS &amp; DFS</title>
+  <meta name="description" content="An interactive pathfinding visualizer. Draw walls and weighted nodes, generate mazes, and watch Dijkstra, A*, BFS and DFS find their way across the grid." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230284c7'/%3E%3Cpath d='M7 25V13h8V7h10' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='7' cy='25' r='3' fill='%2334d399'/%3E%3Ccircle cx='25' cy='7' r='3' fill='%23fbbf24'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Pathfinding Visualizer home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="30" height="30"><rect width="32" height="32" rx="7" fill="#0284c7"/><path d="M7 25V13h8V7h10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="25" r="3" fill="#34d399"/><circle cx="25" cy="7" r="3" fill="#fbbf24"/></svg>
+        </span>
+        <span class="brand-text">Pathfinding<em>Visualizer</em></span>
+      </a>
+      <nav class="site-nav" aria-label="Page sections">
+        <a href="#visualizer">Visualizer</a>
+        <a href="#compare">Compare</a>
+        <a href="#how-it-works">How it works</a>
+        <a class="nav-github" href="https://github.com/25ai002-cmd" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          GitHub
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero container">
+      <div class="hero-copy" data-animate>
+        <p class="eyebrow">Graph algorithms, made visible</p>
+        <h1>Watch four pathfinding algorithms think.</h1>
+        <p class="hero-sub">
+          Draw walls, drop weighted nodes, or generate a maze — then run Dijkstra, A*, BFS or DFS
+          and see exactly how each one explores the grid before drawing its route.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#visualizer">Open the visualizer</a>
+          <a class="btn btn-ghost" href="#how-it-works">How it works</a>
+        </div>
+      </div>
+      <div class="hero-panel" data-animate aria-hidden="true">
+        <svg class="hero-diagram" viewBox="0 0 420 240" role="img" aria-label="Diagram of a path routed around walls on a grid">
+          <defs>
+            <pattern id="heroGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+              <path d="M28 0H0v28" fill="none" stroke="#e2e8f0" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect x="1" y="1" width="418" height="238" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+          <rect x="1" y="1" width="418" height="238" rx="10" fill="url(#heroGrid)"/>
+          <g fill="#bae6fd">
+            <rect x="29" y="141" width="27" height="27"/><rect x="57" y="141" width="27" height="27"/>
+            <rect x="29" y="113" width="27" height="27"/><rect x="57" y="113" width="27" height="27"/>
+            <rect x="85" y="113" width="27" height="27"/><rect x="85" y="85" width="27" height="27"/>
+            <rect x="113" y="85" width="27" height="27"/><rect x="113" y="57" width="27" height="27"/>
+            <rect x="141" y="57" width="27" height="27"/><rect x="197" y="57" width="27" height="27"/>
+            <rect x="225" y="57" width="27" height="27"/><rect x="225" y="29" width="27" height="27"/>
+            <rect x="253" y="29" width="27" height="27"/><rect x="281" y="29" width="27" height="27"/>
+            <rect x="309" y="29" width="27" height="27"/><rect x="337" y="29" width="27" height="27"/>
+          </g>
+          <g fill="#334155">
+            <rect x="141" y="85" width="27" height="111" rx="2"/>
+            <rect x="197" y="85" width="27" height="83" rx="2"/>
+            <rect x="281" y="85" width="83" height="27" rx="2"/>
+            <rect x="57" y="197" width="111" height="27" rx="2"/>
+          </g>
+          <path d="M43 155h56V99h28V71h84V43h154" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="43" cy="155" r="9" fill="#10b981" stroke="#ffffff" stroke-width="3"/>
+          <circle cx="365" cy="43" r="9" fill="#ffffff" stroke="#e11d48" stroke-width="4"/>
+          <circle cx="365" cy="43" r="2.5" fill="#e11d48"/>
+        </svg>
+        <div class="hero-legend">
+          <span><i class="swatch swatch-start"></i>Start</span>
+          <span><i class="swatch swatch-target"></i>Target</span>
+          <span><i class="swatch swatch-wall"></i>Wall</span>
+          <span><i class="swatch swatch-visited"></i>Visited</span>
+          <span><i class="swatch swatch-path"></i>Path</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="container workspace" id="visualizer">
+      <div class="section-head" data-animate>
+        <h2>Visualizer</h2>
+        <p>Drag on the grid to draw. Drag the start or target marker to move it. Your board is saved in this browser automatically.</p>
+      </div>
+
+      <div class="workspace-grid">
+        <aside class="card controls" data-animate aria-label="Visualizer controls">
+          <div class="control-group">
+            <label class="control-label" for="algoSelect">Algorithm</label>
+            <select id="algoSelect" class="select">
+              <option value="dijkstra">Dijkstra's algorithm</option>
+              <option value="astar">A* search</option>
+              <option value="bfs">Breadth-first search (BFS)</option>
+              <option value="dfs">Depth-first search (DFS)</option>
+            </select>
+            <p class="algo-note" id="algoDescription"></p>
+            <p class="complexity-note"><span>Complexity</span><code id="complexityNote"></code></p>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label" id="toolLabel">Drawing tool</span>
+            <div class="segmented" role="group" aria-labelledby="toolLabel">
+              <button type="button" class="segment is-active" data-tool="wall" aria-pressed="true">Wall</button>
+              <button type="button" class="segment" data-tool="weight" aria-pressed="false">Weight&nbsp;×5</button>
+              <button type="button" class="segment" data-tool="erase" aria-pressed="false">Eraser</button>
+            </div>
+            <p class="hint">Weighted nodes cost 5 to enter. Dijkstra and A* route around them when that is cheaper; BFS and DFS ignore weights.</p>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="speedRange">Animation speed <span class="speed-value" id="speedValue"></span></label>
+            <input type="range" id="speedRange" min="1" max="100" step="1" value="55" />
+            <div class="range-ends"><span>Slow</span><span>Fast</span></div>
+          </div>
+
+          <button type="button" class="btn btn-primary btn-block" id="visualizeBtn">
+            <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M4 2.5v11l9-5.5-9-5.5Z"/></svg>
+            Visualize
+          </button>
+
+          <div class="button-grid">
+            <button type="button" class="btn btn-secondary" id="mazeBtn">Generate maze</button>
+            <button type="button" class="btn btn-secondary" id="randomWeightsBtn">Random weights</button>
+            <button type="button" class="btn btn-secondary" id="clearPathBtn">Clear path</button>
+            <button type="button" class="btn btn-secondary" id="clearBoardBtn">Clear board</button>
+          </div>
+          <button type="button" class="btn-link" id="resetBtn">Reset everything to defaults</button>
+
+          <div class="stats" aria-label="Run statistics">
+            <div class="stat"><span class="stat-value" id="statVisited">—</span><span class="stat-label">Nodes visited</span></div>
+            <div class="stat"><span class="stat-value" id="statPath">—</span><span class="stat-label">Path steps</span></div>
+            <div class="stat"><span class="stat-value" id="statCost">—</span><span class="stat-label">Path cost</span></div>
+            <div class="stat"><span class="stat-value" id="statTime">—</span><span class="stat-label">Compute time</span></div>
+          </div>
+          <p class="status" id="statusText" role="status" aria-live="polite">Pick an algorithm and press Visualize.</p>
+        </aside>
+
+        <div class="card grid-card" data-animate>
+          <div class="grid-toolbar">
+            <div class="legend" aria-label="Grid legend">
+              <span><i class="swatch swatch-start"></i>Start</span>
+              <span><i class="swatch swatch-target"></i>Target</span>
+              <span><i class="swatch swatch-wall"></i>Wall</span>
+              <span><i class="swatch swatch-weight"></i>Weight ×5</span>
+              <span><i class="swatch swatch-visited"></i>Visited</span>
+              <span><i class="swatch swatch-path"></i>Shortest path</span>
+            </div>
+            <span class="grid-meta" id="gridMeta"></span>
+          </div>
+          <div class="grid-wrap">
+            <div class="grid" id="grid" role="grid" aria-label="Pathfinding grid. Drag to draw walls, or drag the start and target markers to move them."></div>
+          </div>
+          <p class="grid-hint">Tip: click a wall with the Wall tool to erase it. Movement is 4-directional (up, down, left, right); entering a normal node costs 1.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container section" id="compare">
+      <div class="section-head" data-animate>
+        <h2>Compare all four on this board</h2>
+        <p>Runs every algorithm instantly on the exact grid above — same walls, same weights, same start and target — so the numbers are directly comparable.</p>
+      </div>
+      <div class="card compare-card" data-animate>
+        <div class="compare-toolbar">
+          <button type="button" class="btn btn-primary" id="compareBtn">Run comparison</button>
+          <p class="compare-note" id="compareNote">No comparison yet. Draw a board above, then run one.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th scope="col">Algorithm</th>
+                <th scope="col">Guarantees shortest path</th>
+                <th scope="col">Nodes visited</th>
+                <th scope="col">Path steps</th>
+                <th scope="col">Path cost</th>
+                <th scope="col">Compute time</th>
+              </tr>
+            </thead>
+            <tbody id="compareBody">
+              <tr class="empty-row"><td colspan="6">Results will appear here after you run a comparison.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="footnote">Path cost counts weighted nodes at 5 and normal nodes at 1. BFS finds the fewest steps but ignores weights, and DFS guarantees neither — both are shown with their true cost so you can see the difference. Times are measured in your browser and vary between runs.</p>
+      </div>
+    </section>
+
+    <section class="container section" id="how-it-works">
+      <div class="section-head" data-animate>
+        <h2>How it works</h2>
+        <p>Three steps, then a short guide to what each algorithm is actually doing.</p>
+      </div>
+
+      <ol class="steps">
+        <li class="card step" data-animate>
+          <span class="step-num">1</span>
+          <h3>Build the board</h3>
+          <p>Drag to draw walls, switch to the Weight tool to make nodes expensive to enter, or generate a maze. Drag the green start and red target markers anywhere you like.</p>
+        </li>
+        <li class="card step" data-animate>
+          <span class="step-num">2</span>
+          <h3>Pick an algorithm</h3>
+          <p>Choose Dijkstra, A*, BFS or DFS and set the animation speed. Slower speeds make the order nodes are explored easy to follow.</p>
+        </li>
+        <li class="card step" data-animate>
+          <span class="step-num">3</span>
+          <h3>Visualize &amp; compare</h3>
+          <p>Light-blue nodes are explored in order; the amber route is the path found. Then run the comparison to see all four algorithms on the same board.</p>
+        </li>
+      </ol>
+
+      <div class="algo-cards">
+        <article class="card algo-card" data-animate>
+          <h3>Dijkstra</h3>
+          <p class="algo-tag">Weighted · optimal</p>
+          <p>Always expands the cheapest known node next, using a priority queue. It explores in every direction equally, which makes it thorough but sometimes slow. With non-negative weights it guarantees the lowest-cost path.</p>
+          <p class="complexity-note"><span>Complexity</span><code>O((V + E) log V)</code></p>
+        </article>
+        <article class="card algo-card" data-animate>
+          <h3>A* search</h3>
+          <p class="algo-tag">Weighted · optimal</p>
+          <p>Dijkstra plus a heuristic: here, Manhattan distance to the target. The heuristic pulls the search toward the goal, so A* usually visits far fewer nodes while still guaranteeing the lowest-cost path.</p>
+          <p class="complexity-note"><span>Complexity</span><code>O((V + E) log V)</code></p>
+        </article>
+        <article class="card algo-card" data-animate>
+          <h3>Breadth-first search</h3>
+          <p class="algo-tag">Unweighted · optimal in steps</p>
+          <p>Explores level by level with a queue, like ripples from the start. On an unweighted grid the first time it reaches the target is via the fewest steps — but it cannot account for weighted nodes.</p>
+          <p class="complexity-note"><span>Complexity</span><code>O(V + E)</code></p>
+        </article>
+        <article class="card algo-card" data-animate>
+          <h3>Depth-first search</h3>
+          <p class="algo-tag">Unweighted · not optimal</p>
+          <p>Charges down one route as far as it can with a stack, backtracking only at dead ends. It often reaches the target quickly in a maze, but the path it returns is rarely the shortest.</p>
+          <p class="complexity-note"><span>Complexity</span><code>O(V + E)</code></p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Built by <strong>Barot Yaksh</strong> · Ahmedabad</p>
+      <p><a href="https://github.com/25ai002-cmd" target="_blank" rel="noopener">github.com/25ai002-cmd</a> · <span id="year"></span></p>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

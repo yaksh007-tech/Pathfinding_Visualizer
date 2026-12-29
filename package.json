@@ -1,0 +1,1 @@
+{"author":"Barot Yaksh","description":"Interactive visualizer for Dijkstra, A*, BFS and DFS pathfinding on a grid with walls, weighted nodes and maze generation.","engines":{"node":">=18"},"license":"MIT","main":"server.js","name":"pathfinding-visualizer","private":true,"scripts":{"start":"node server.js"},"version":"1.0.0"}
