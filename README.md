@@ -66,4 +66,4 @@ package.json  Project metadata; `npm start` runs node server.js
 
 ## Author
 
-Built by **Barot Yaksh** (Ahmedabad) — GitHub: <https://github.com/25ai002-cmd>
+Built by **Barot Yaksh** (Ahmedabad) — GitHub: <https://github.com/yaksh007-tech>

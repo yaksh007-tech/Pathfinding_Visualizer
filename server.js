@@ -23,6 +23,7 @@ const MIME_TYPES = {
   ".webp": "image/webp",
   ".ico": "image/x-icon",
   ".txt": "text/plain; charset=utf-8",
+  ".xml": "application/xml; charset=utf-8",
   ".md": "text/markdown; charset=utf-8",
 };
 
@@ -50,6 +51,8 @@ const server = http.createServer((req, res) => {
   }
 
   if (urlPath === "/") urlPath = "/index.html";
+  if (urlPath === "/privacy") urlPath = "/privacy.html";
+  if (urlPath === "/terms") urlPath = "/terms.html";
 
   // Resolve inside ROOT and refuse anything that escapes it.
   const filePath = path.normalize(path.join(ROOT, urlPath));
