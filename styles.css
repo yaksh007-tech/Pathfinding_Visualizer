@@ -460,3 +460,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 2px 0; }
   .cell.visited, .cell.path { animation: none; }
   .btn { transition: none; }
 }
+
+/* Footer policy links: muted, matching footer text. */
+.footer-inner .footer-links a{color:var(--text-muted);font-weight:500}
+.footer-inner .footer-links a:hover{color:var(--accent-dark);text-decoration:underline;text-underline-offset:3px}
